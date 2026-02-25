@@ -1,0 +1,105 @@
+# Studio-gold
+&lt;meta name="description" content="فروشگاه طلایی GoldenFrame Studio – مشاهده پک قیمت‌ها، نمونه کارها و سفارش آنلاین با شماره تماس. سفارشات شما سریع ثبت و کارشناسان ما با شما تماس خواهند گرفت.">
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GoldenFrame Studio</title>
+<meta name="description" content="فروشگاه طلایی GoldenFrame Studio – مشاهده پک قیمت‌ها، نمونه کارها و سفارش آنلاین با شماره تماس. سفارشات شما سریع ثبت و کارشناسان ما با شما تماس خواهند گرفت.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Vazirmatn',sans-serif;}
+body{background:linear-gradient(135deg,#f7e1a1,#ffd700);min-height:100vh;color:#000;display:flex;flex-direction:column;align-items:center;}
+header{width:100%;text-align:center;padding:20px;font-size:28px;font-weight:bold;background:rgba(0,0,0,0.2);}
+.insta{position:absolute;top:20px;right:20px;font-weight:bold;font-size:16px;color:#000;}
+#phoneDiv{margin-top:50px;background:#f5c518;padding:20px;border-radius:20px;text-align:center;font-size:24px;width:90%;max-width:400px;box-shadow:0 5px 15px rgba(0,0,0,0.3);}
+button{padding:10px 15px;margin:10px;border:none;border-radius:12px;font-weight:bold;cursor:pointer;transition:0.3s;}
+button:hover{transform:scale(1.05);}
+#packBtn{background:#d4af37;color:#000;}
+#portfolioBtn{background:#d4af37;color:#000;}
+#cartMsg{background:#fff;color:#000;padding:10px;margin-top:10px;border-radius:10px;display:none;text-align:center;}
+#adminPanel{position:fixed;top:10px;left:10px;background:#fff;padding:10px;border-radius:12px;box-shadow:0 5px 15px rgba(0,0,0,0.3);}
+#packContent,#portfolioContent{display:none;margin-top:20px;width:90%;max-width:600px;background:#fff;padding:15px;border-radius:15px;box-shadow:0 5px 20px rgba(0,0,0,0.2);}
+</style>
+</head>
+<body>
+
+<header>🔥 GoldenFrame Studio</header>
+<div class="insta">@goldenframe_studio</div>
+
+<div id="phoneDiv">
+شماره تماس خود را وارد کنید:
+<br><br>
+<input type="text" id="phoneInput" placeholder="مثال: 09123456789" style="padding:10px;width:80%;border-radius:10px;border:1px solid #ccc;">
+<br>
+<button id="phoneConfirm">تایید</button>
+</div>
+
+<div id="controls" style="display:none;margin-top:20px;">
+<button id="packBtn">📦 پک قیمت</button>
+<button id="portfolioBtn">🎬 نمونه کار</button>
+</div>
+
+<div id="cartMsg"></div>
+
+<div id="packContent">
+<h3>پک قیمت‌ها</h3>
+<p>در این قسمت شما می‌توانید قیمت محصولات ما را ببینید.</p>
+</div>
+
+<div id="portfolioContent">
+<h3>نمونه کارها</h3>
+<p>در این قسمت نمونه کارهای ما به همراه عکس و فیلم نمایش داده می‌شوند.</p>
+</div>
+
+<div id="adminPanel">
+<h4>پنل مدیریت</h4>
+<p>رمز: <b>Gold6425gold</b></p>
+<!-- مدیریت فقط -->
+</div>
+
+<script>
+let phoneConfirmed=false;
+
+document.getElementById('phoneConfirm').onclick=function(){
+  const phone=document.getElementById('phoneInput').value.trim();
+  if(phone.length>=10){
+    phoneConfirmed=true;
+    document.getElementById('controls').style.display='block';
+    document.getElementById('cartMsg').innerText='شماره ثبت شد: '+phone;
+    document.getElementById('cartMsg').style.display='block';
+    document.getElementById('phoneDiv').style.background='#ffd700';
+  }else{
+    alert('شماره تماس معتبر وارد کنید!');
+  }
+};
+
+document.getElementById('packBtn').onclick=function(){
+  if(phoneConfirmed){
+    document.getElementById('packContent').style.display='block';
+    document.getElementById('portfolioContent').style.display='none';
+  }else{
+    alert('ابتدا شماره تماس خود را وارد کنید!');
+  }
+};
+
+document.getElementById('portfolioBtn').onclick=function(){
+  if(phoneConfirmed){
+    document.getElementById('portfolioContent').style.display='block';
+    document.getElementById('packContent').style.display='none';
+  }else{
+    alert('ابتدا شماره تماس خود را وارد کنید!');
+  }
+};
+
+// ثبت سفارش
+function confirmOrder(){
+  if(phoneConfirmed){
+    document.getElementById('cartMsg').innerText='✅ سفارش شما ثبت شد، کارشناسان ما با شما تماس خواهند گرفت.';
+    document.getElementById('cartMsg').style.display='block';
+  }
+}
+</script>
+
+</body>
+</html>
